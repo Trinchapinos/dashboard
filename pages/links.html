@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <title>Enlaces favoritos</title>
+  </head>
+  <body>
+    <section class="links">
+      <h2>Enlaces favoritos</h2>
+      <form id="links-form">
+        <input
+          type="text"
+          name="link-title"
+          id="link-title"
+          placeholder="Título"
+          required
+        />
+        <input
+          type="url"
+          name="link-url"
+          id="link-url"
+          placeholder="https://..."
+          required
+        />
+        <button id="link-button" type="submit">Añadir enlace</button>
+      </form>
+      <ul id="links-list"></ul>
+    </section>
+    <script src="../js/links.js"></script>
+  </body>
+</html>
