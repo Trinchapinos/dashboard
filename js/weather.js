@@ -9,6 +9,29 @@ const weatherWind = document.getElementById("weather-wind");
 const weatherPrecip = document.getElementById("weather-precip");
 const weatherHours = document.getElementById("weather-hours");
 
+let iconFolder = "assets/icons/";
+
+if (window.location.pathname.includes("/pages/")) {
+  iconFolder = "../assets/icons/";
+}
+
+function getIcon(code, isDay) {
+  if (code === 1000 && isDay === 1) return "sun";
+  if (code === 1000) return "moon";
+  if (code === 1003) return "partly";
+  if (code === 1006 || code === 1009) return "cloud";
+  if (code === 1030 || code === 1135 || code === 1147) return "fog";
+  if (code === 1087 || code >= 1273) return "storm";
+  if (
+    code === 1063 ||
+    code === 1072 ||
+    (code >= 1150 && code <= 1201) ||
+    (code >= 1240 && code <= 1246)
+  )
+    return "rain";
+  return "snow";
+}
+
 async function getWeather(place) {
   try {
     const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${place}&aqi=no&lang=es&days=2`;
@@ -20,7 +43,7 @@ async function getWeather(place) {
     console.log(data);
 
     weatherLocation.textContent = `${data.location.name}, ${data.location.country}`;
-    weatherIcon.src = `https:${data.current.condition.icon}`;
+    weatherIcon.src = `${iconFolder}${getIcon(data.current.condition.code, data.current.is_day)}.svg`;
     weatherTemp.textContent = `${Math.round(data.current.temp_c)}°C`;
     weatherCond.textContent = data.current.condition.text;
     weatherHum.textContent = `Humedad: ${data.current.humidity} %`;
@@ -38,7 +61,7 @@ async function getWeather(place) {
         (hour) =>
           `<li>
         <span>${hour.time.slice(11)}</span>
-        <img src="https:${hour.condition.icon}" alt="Icono del tiempo" />
+       <img src="${iconFolder}${getIcon(hour.condition.code, hour.is_day)}.svg" alt="${hour.condition.text}" />
         <span>${Math.round(hour.temp_c)}°C</span>
       </li>`,
       )

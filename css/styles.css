@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap");
-/* =============== GENERAL ============== */
+
+/* ===================== GENERAL ==================== */
 * {
   margin: 0;
   padding: 0;
@@ -26,7 +27,17 @@ body::before {
   z-index: -1;
 }
 
-/* ============ MENÚ DE ENLACES =========== */
+h2 {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #d48327;
+}
+
+/* ================== MENÚ DE ENLACES ================= */
 .menu {
   display: flex;
   justify-content: center;
@@ -43,9 +54,12 @@ body::before {
 }
 
 .menu a {
-  font-size: 2rem;
   text-decoration: none;
   transition: transform 0.2s;
+}
+
+.menu a:hover {
+  transform: scale(1.3);
 }
 
 .menu img {
@@ -53,11 +67,7 @@ body::before {
   height: 40px;
 }
 
-.menu a:hover {
-  transform: scale(1.3);
-}
-
-/* ========= DISEÑO CAJAS DEL INDEX ========= */
+/* =============== DISEÑO CAJAS DEL INDEX =============== */
 .dashboard {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -70,12 +80,12 @@ body::before {
   margin: 0 auto;
 }
 
-/* ========= CAJAS ========== */
+/* =============== CAJAS ================ */
 .dashboard > section,
 body > section {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   align-items: center;
   gap: 10px;
   padding: 16px;
@@ -92,6 +102,11 @@ body > section {
   overflow-y: auto;
 }
 
+.dashboard > section > h2,
+.dashboard > section:not(.clock) > :last-child {
+  margin-bottom: auto;
+}
+
 body > section {
   width: fit-content;
   min-width: min(90%, 360px);
@@ -100,11 +115,7 @@ body > section {
   padding: 32px;
 }
 
-h2 {
-  font-size: 1.3rem;
-}
-
-/* ======== BOTONES / INPUTS ======== */
+/* ============== BOTONES / INPUTS ============== */
 input {
   padding: 8px 12px;
   border-radius: 8px;
@@ -127,11 +138,18 @@ button:hover {
   filter: brightness(1.2);
 }
 
-/* ========= RELOJ ========= */
+/* ============== BARRAS DE SCROLL ============== */
+html,
+.dashboard > section,
+#weather-hours {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* =============== RELOJ =============== */
 #clock-time {
   font-family: "Black Ops One", sans-serif;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 700;
   color: #d48327;
   text-shadow: 0 0 20px rgba(200, 102, 10, 0.848);
 }
@@ -142,12 +160,12 @@ button:hover {
   letter-spacing: 4px;
 }
 
-/* ========= TIEMPO ========= */
+/* =============== WEATHER =============== */
 section.weather {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   align-content: safe center;
-  gap: 6px;
+  gap: 6px 0;
 }
 
 .weather h2,
@@ -164,12 +182,21 @@ section.weather {
 #weather-icon {
   grid-column: span 3;
   justify-self: end;
+  width: 64px;
+  height: 64px;
 }
 
 #weather-temp {
   grid-column: span 3;
   justify-self: start;
+  margin-left: 20px;
   font-size: 2.5rem;
+  font-weight: 800;
+}
+
+#weather-condition {
+  font-weight: 600;
+  color: #d48327;
 }
 
 #weather-precip,
@@ -177,6 +204,15 @@ section.weather {
 #weather-wind {
   grid-column: span 2;
   font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#weather-humidity,
+#weather-wind {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 #weather-hours {
@@ -185,7 +221,7 @@ section.weather {
   overflow-x: auto;
   list-style: none;
   width: 100%;
-  padding-bottom: 8px;
+  padding: 6px 0 8px;
 }
 
 #weather-hours li {
@@ -199,7 +235,11 @@ section.weather {
   width: 40px;
 }
 
-/* ========== LINKS ========= */
+#weather-hours span:last-child {
+  font-weight: 800;
+}
+
+/* ================ LINKS =============== */
 #links-form {
   display: flex;
   flex-wrap: wrap;
@@ -235,10 +275,11 @@ section.weather {
   color: white;
 }
 
-/* ===== CONTRASEÑAS ===== */
+/* =========== GENERADOR DE CONTRASEÑAS ========= */
 #password-length {
   width: 100px;
   text-align: center;
+  color-scheme: dark;
 }
 
 #password-result {
