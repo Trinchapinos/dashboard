@@ -3,10 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css" />
     <title>Dashboard</title>
   </head>
   <body>
+    <nav class="menu">
+      <a href="index.html" title="Home">
+        <img src="../assets/icons/home.svg" alt="Home"
+      /></a>
+      <a href="pages/clock.html" title="Reloj"
+        ><img src="assets/icons/clock.svg" alt="Reloj"
+      /></a>
+      <a href="pages/links.html" title="Enlaces"
+        ><img src="assets/icons/link.svg" alt="Pergamino"
+      /></a>
+      <a href="pages/password.html" title="Contraseñas"
+        ><img src="assets/icons/password.svg" alt="Candado"
+      /></a>
+      <a href="pages/weather.html" title="Tiempo"
+        ><img src="assets/icons/weather.svg" alt="Sol"
+      /></a>
+    </nav>
     <main class="dashboard">
       <section class="clock">
         <h1 id="clock-time">00:00:00</h1>
@@ -25,7 +42,7 @@
         <ul id="weather-hours"></ul>
       </section>
       <section class="links">
-        <h2>Enlaces favoritos</h2>
+        <h2>Lista de enlaces favoritos</h2>
         <form id="links-form">
           <input
             type="text"

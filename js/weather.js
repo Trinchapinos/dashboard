@@ -11,7 +11,7 @@ const weatherHours = document.getElementById("weather-hours");
 
 async function getWeather(place) {
   try {
-    const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${place}&aqi=no&lang=es`;
+    const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${place}&aqi=no&lang=es&days=2`;
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error("No se han podido obtener los datos");
@@ -27,10 +27,13 @@ async function getWeather(place) {
     weatherWind.textContent = `Viento: ${data.current.wind_kph} km/h`;
     weatherPrecip.textContent = `Precipitaciones: ${data.current.precip_mm} mm`;
 
-    const hours = data.forecast.forecastday[0].hour;
+    const today = data.forecast.forecastday[0].hour;
+    const tomorrow = data.forecast.forecastday[1].hour;
+    const hours = today.concat(tomorrow);
 
     weatherHours.innerHTML = hours
       .filter((hour) => hour.time_epoch * 1000 > Date.now())
+      .slice(0, 24)
       .map(
         (hour) =>
           `<li>
