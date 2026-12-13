@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <main class="dashboard">
+      <section class="clock">
+        <h1 id="clock-time">00:00:00</h1>
+        <p id="clock-date">DD/MM/AA</p>
+        <p id="clock-message">Frase</p>
+      </section>
+      <section class="weather">
+        <h2 id="weather-location">Ciudad y país</h2>
+        <img src="" alt="Icono del tiempo" id="weather-icon" />
+        <p id="weather-temp">Grados</p>
+        <p id="weather-condition">Estado del cielo</p>
+        <p id="weather-precip">Precipitaciones</p>
+        <p id="weather-humidity">Humedad</p>
+        <p id="weather-wind">Viento</p>
+        <h3>Previsión por horas</h3>
+        <ul id="weather-hours"></ul>
+      </section>
+      <section class="links">
+        <h2>Enlaces favoritos</h2>
+        <form id="links-form">
+          <input
+            type="text"
+            name="link-title"
+            id="link-title"
+            placeholder="Título"
+            required
+          />
+          <input
+            type="url"
+            name="link-url"
+            id="link-url"
+            placeholder="https://..."
+            required
+          />
+          <button id="link-button" type="submit">Añadir enlace</button>
+        </form>
+        <ul id="links-list"></ul>
+      </section>
+      <section class="password">
+        <h2>Generador de contraseñas seguras</h2>
+        <label for="password-length">Longitud (12-50)</label>
+        <input
+          type="number"
+          min="12"
+          max="50"
+          value="12"
+          id="password-length"
+        />
+        <button id="password-button">Generar</button>
+        <p id="password-result">La contraseña aparecerá aquí</p>
+      </section>
+    </main>
+    <script src="js/clock.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/links.js"></script>
+    <script src="js/password.js"></script>
+  </body>
+</html>
