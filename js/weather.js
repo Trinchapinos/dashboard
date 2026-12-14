@@ -61,7 +61,7 @@ async function getWeather(place) {
         (hour) =>
           `<li>
         <span>${hour.time.slice(11)}</span>
-       <img src="${iconFolder}${getIcon(hour.condition.code, hour.is_day)}.svg" alt="${hour.condition.text}" />
+        <img src="${iconFolder}${getIcon(hour.condition.code, hour.is_day)}.svg" alt="${hour.condition.text}" />
         <span>${Math.round(hour.temp_c)}°C</span>
       </li>`,
       )
